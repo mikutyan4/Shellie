@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create instance · Shellie</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/inter.woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/icons.js" defer></script>
+    <script src="/main.js" defer></script>
+  </head>
+  <body>
+    <button class="shade" aria-label="Close navigation" data-action="menu"></button>
+    <aside id="sidebar">
+      <a class="brand" href="#create"><img src="/logo.svg" alt="" />Shellie</a>
+      <nav>
+        <h2>Compute</h2>
+        <a href="#instances"><i data-lucide="server"></i>Instances<span id="count"></span></a>
+        <a href="#create"><i data-lucide="circle-plus"></i>Create instance</a>
+        <a href="#catalog"><i data-lucide="gpu"></i>GPU catalog</a>
+        <h2>Management</h2>
+        <a href="#templates"><i data-lucide="layers-3"></i>Templates</a>
+        <a href="#keys"><i data-lucide="key-round"></i>SSH keys</a>
+      </nav>
+      <div class="navfoot">
+        <button data-action="docs"><i data-lucide="book-open"></i>Documentation</button>
+        <button data-action="settings"><i data-lucide="settings"></i>Settings</button>
+        <div class="connection"><span class="dot"></span><span id="health">Connecting</span></div>
+      </div>
+    </aside>
+    <div id="shell">
+      <header>
+        <div class="crumbs">
+          <button class="icon" aria-label="Toggle navigation" data-action="menu">
+            <i data-lucide="panel-left"></i>
+          </button>
+          <span class="sep"></span><span id="group">Compute</span><i data-lucide="chevron-right"></i
+          ><b id="crumb">Create instance</b>
+        </div>
+        <div class="actions">
+          <button class="badge" data-action="docs"><i data-lucide="box"></i>Simulation mode</button>
+          <span class="sep"></span>
+          <button class="account" data-action="settings">
+            <span id="avatar">M</span><span id="workspace">My workspace</span
+            ><i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

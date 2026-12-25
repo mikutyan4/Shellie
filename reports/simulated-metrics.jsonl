@@ -1,0 +1,5 @@
+{"step": 1, "tokens": 1024, "loss": 12.0001}
+{"step": 2, "tokens": 2048, "loss": 12.0003}
+{"step": 3, "tokens": 3072, "loss": 12.0002}
+{"step": 4, "tokens": 4096, "loss": 12.0003}
+{"step": 5, "tokens": 5120, "loss": 12.0004}

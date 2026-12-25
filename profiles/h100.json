@@ -1,0 +1,19 @@
+{
+  "hostname": "atlas",
+  "user": "researcher",
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.8.0-52-generic",
+  "architecture": "x86_64",
+  "cpu": "AMD EPYC 9654 96-Core Processor",
+  "logicalCpus": 192,
+  "ramGiB": 1024,
+  "diskGiB": 3840,
+  "gpu": {
+    "count": 8,
+    "name": "NVIDIA H100 80GB HBM3",
+    "memoryMiB": 81559,
+    "driver": "550.54.15",
+    "cuda": "12.4"
+  },
+  "software": { "python": "3.11.9", "torch": "2.5.1+cu124" }
+}
