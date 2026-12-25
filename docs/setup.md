@@ -8,10 +8,10 @@ You'll need **Node.js 22.18 or newer**, npm, Git, and an OpenSSH client. The def
 
 ### 1. Install Shellie
 
-Clone the repository using a GitHub account with access. Run the setup commands on the computer that will host Shellie.
+Run these commands on the computer that will host Shellie.
 
 ```sh
-git clone git@github.com:mikutyan4/Shellie.git
+git clone https://github.com/mikutyan4/Shellie.git
 cd Shellie
 npm ci --ignore-scripts
 cp .env.example .env

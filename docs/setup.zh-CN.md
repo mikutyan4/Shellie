@@ -10,10 +10,10 @@
 
 ### 1. 安装项目
 
-请使用有仓库访问权限的 GitHub 账号，在宿主机上克隆项目。以下命令适用于首次安装。
+首次安装时，请在运行 Shellie 的电脑上执行以下命令。
 
 ```sh
-git clone git@github.com:mikutyan4/Shellie.git
+git clone https://github.com/mikutyan4/Shellie.git
 cd Shellie
 npm ci --ignore-scripts
 cp .env.example .env

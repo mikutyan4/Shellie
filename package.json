@@ -2,6 +2,7 @@
   "name": "shellie",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A stateful, simulated GPU terminal for MCP and local SSH clients",
   "type": "module",
   "engines": {

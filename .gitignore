@@ -1,4 +1,40 @@
+# Dependencies, local models and logs
 node_modules/
-.shellie/
-.env
+*.gguf
 *.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_ed25519
+id_rsa
+id_ecdsa
+
+# Shellie instance state, backups and exported workspaces
+.shellie/
+.shellie-*
+.shellie.*
+shellie-backup*
+*.code-workspace
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Protect generated SSH files even when copied outside .shellie/
+client_key
+host_key
+login
+known_hosts
+ssh_config

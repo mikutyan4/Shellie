@@ -5,7 +5,8 @@
 <p align="center">
   <a href="README.md">English</a> · 简体中文 ·
   <a href="docs/setup.zh-CN.md">使用指南</a> ·
-  <a href="docs/reference.md">技术参考（英文）</a>
+  <a href="docs/reference.md">技术参考（英文）</a> ·
+  <a href="LICENSE">MIT 许可证</a>
 </p>
 
 **Shellie 在你的电脑上模拟一台 Linux GPU 服务器。** 打开网页，挑一套平时只敢放进购物车的配置，通过 MCP 把终端交给 AI 智能体，再用 SSH 登录，看看它到底在忙什么。你俩操作的是同一套文件，重启后也能接着用。

@@ -5,7 +5,8 @@
 <p align="center">
   English · <a href="README.zh-CN.md">简体中文</a> ·
   <a href="docs/setup.md">Setup guide</a> ·
-  <a href="docs/reference.md">Reference</a>
+  <a href="docs/reference.md">Reference</a> ·
+  <a href="LICENSE">MIT license</a>
 </p>
 
 **Shellie simulates a Linux GPU server on your computer.** Pick some wildly irresponsible hardware in the web panel, hand your AI agent a terminal through MCP, and SSH in to see what it’s up to. You can both edit the same files, and they survive a restart.
