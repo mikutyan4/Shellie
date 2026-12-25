@@ -15,17 +15,25 @@
     <aside id="sidebar">
       <a class="brand" href="#create"><img src="/logo.svg" alt="" />Shellie</a>
       <nav>
-        <h2>Compute</h2>
-        <a href="#instances"><i data-lucide="server"></i>Instances<span id="count"></span></a>
-        <a href="#create"><i data-lucide="circle-plus"></i>Create instance</a>
-        <a href="#catalog"><i data-lucide="gpu"></i>GPU catalog</a>
-        <h2>Management</h2>
-        <a href="#templates"><i data-lucide="layers-3"></i>Templates</a>
-        <a href="#keys"><i data-lucide="key-round"></i>SSH keys</a>
+        <h2><span data-zh="计算">Compute</span></h2>
+        <a href="#instances"
+          ><i data-lucide="server"></i><span data-zh="实例">Instances</span><span id="count"></span
+        ></a>
+        <a href="#create"
+          ><i data-lucide="circle-plus"></i><span data-zh="创建实例">Create instance</span></a
+        >
+        <a href="#catalog"><i data-lucide="gpu"></i><span data-zh="GPU 目录">GPU catalog</span></a>
+        <h2><span data-zh="管理">Management</span></h2>
+        <a href="#templates"><i data-lucide="layers-3"></i><span data-zh="模板">Templates</span></a>
+        <a href="#keys"><i data-lucide="key-round"></i><span data-zh="SSH 密钥">SSH keys</span></a>
       </nav>
       <div class="navfoot">
-        <button data-action="docs"><i data-lucide="book-open"></i>Documentation</button>
-        <button data-action="settings"><i data-lucide="settings"></i>Settings</button>
+        <button data-action="docs">
+          <i data-lucide="book-open"></i><span data-zh="使用指南">Documentation</span>
+        </button>
+        <button data-action="settings">
+          <i data-lucide="settings"></i><span data-zh="设置">Settings</span>
+        </button>
         <div class="connection"><span class="dot"></span><span id="health">Connecting</span></div>
       </div>
     </aside>
@@ -39,7 +47,12 @@
           ><b id="crumb">Create instance</b>
         </div>
         <div class="actions">
-          <button class="badge" data-action="docs"><i data-lucide="box"></i>Simulation mode</button>
+          <button id="language" data-action="language" lang="zh-CN">
+            <i data-lucide="languages"></i><span>中文</span>
+          </button>
+          <button class="badge" data-action="docs">
+            <i data-lucide="box"></i><span data-zh="模拟模式">Simulation mode</span>
+          </button>
           <span class="sep"></span>
           <button class="account" data-action="settings">
             <span id="avatar">M</span><span id="workspace">My workspace</span

@@ -1,6 +1,6 @@
 # Shellie reference
 
-[Back to the quick start](../README.md#quick-start) · [SSH](../README.md#ssh) · [VS Code](../README.md#vs-code) · [MCP](../README.md#mcp)
+[Back to the quick start](setup.md#quick-start) · [SSH](setup.md#ssh) · [VS Code](setup.md#vs-code) · [MCP](setup.md#mcp)
 
 ## Choose a machine
 
@@ -65,7 +65,7 @@ To point an MCP client at the **standalone** default machine, register a stdio s
 }
 ```
 
-For a custom profile, pass the same `SHELLIE_DATA` and `SHELLIE_PROFILE` in every client's environment. For a panel instance, use the [generated MCP configuration](../README.md#mcp).
+For a custom profile, pass the same `SHELLIE_DATA` and `SHELLIE_PROFILE` in every client's environment. For a panel instance, use the [generated MCP configuration](setup.md#mcp).
 
 The `terminal` tool accepts a required `command` and an optional `session` (default `default`). A command failure returns a normal tool result with a nonzero `exitCode`. A simulator failure produces an MCP tool error. Each SSH login gets a fresh working directory and environment. Named CLI and MCP sessions remember their directories, variables, and exit codes.
 
@@ -117,7 +117,7 @@ For IDEs with SFTP support, use the host, port, username, and remote home direct
 
 ```sh
 host=127.0.0.1
-port=45433
+port=43991
 user=researcher
 mkdir -p "$HOME/Shellie-atlas"
 sshfs -p "$port" "$user@$host:/home/$user" "$HOME/Shellie-atlas" \
@@ -125,7 +125,7 @@ sshfs -p "$port" "$user@$host:/home/$user" "$HOME/Shellie-atlas" \
 ssh -p "$port" "$user@$host"
 ```
 
-Use an empty mount directory. After closing the editor and terminal, run `fusermount3 -u "$HOME/Shellie-atlas"`. The [Linux workspace helper](../README.md#vs-code) checks for a local `.shellie/tools/sshfs` before searching the host's `PATH`.
+Use an empty mount directory. After closing the editor and terminal, run `fusermount3 -u "$HOME/Shellie-atlas"`. The [Linux workspace helper](setup.md#vs-code) checks for a local `.shellie/tools/sshfs` before searching the host's `PATH`.
 
 SFTP supports small UTF-8 text files, directories, offsets, appends, metadata, and replacement by rename. Writes are limited to the guest home and guest `/tmp`. Uploads become visible to other clients when closed. If another client edited the same file in the meantime, reload it and reconcile the changes before saving again. File modes are simulated. Binary files, symlinks, and native remote debugging are unsupported.
 
