@@ -1,6 +1,6 @@
 <h1 align="center"><img src="panel/logo.svg" width="36" height="36" alt=""> Shellie</h1>
 
-<p align="center"><strong>Give your AI agent an eight-GPU server to practice on, without renting one.</strong></p>
+<p align="center"><strong>Your laptop now has eight H100s. Please don’t open it to check.</strong></p>
 
 <p align="center">
   English · <a href="README.zh-CN.md">简体中文</a> ·
@@ -8,17 +8,25 @@
   <a href="docs/reference.md">Reference</a>
 </p>
 
-**Shellie simulates a Linux GPU server on your computer.** Choose the hardware in a web panel, connect over SSH, edit files in VS Code, or give an agent a terminal through MCP. Everyone sees the same files, even after a restart.
+**Shellie simulates a Linux GPU server on your computer.** Pick some wildly irresponsible hardware in the web panel, hand your AI agent a terminal through MCP, and SSH in to see what it’s up to. You can both edit the same files, and they survive a restart.
 
-![Shellie configured with eight simulated H100 GPUs and 192 vCPUs](docs/images/create.png)
+![Shellie simulation with eight H100s and 192 virtual CPUs](docs/images/create.png)
 
-## Can your agent pick up where it left off?
+## Things to do with an imaginary hardware budget
 
-Before you give an agent access to a rented server, give it this task.
+- **Run your most demanding workload.** Pick eight H100s from the [GPU catalog](docs/images/catalog.png). Open [VS Code](docs/setup.md#vs-code). Write `print("hello")`. Take a moment to appreciate the headroom.
+- **Announce budget cuts.** Give your agent the same job on a single L4. See if it checks the hardware before launching eight workers.
+- **Ask for receipts.** Let your agent work through [MCP](docs/setup.md#mcp), then inspect its files over [SSH](docs/setup.md#ssh) or SFTP. SQLite remembers what happened to `final_final_v3.py`, even if the chat doesn’t.
 
-> Check how many GPUs are available. Use two of them to run the [bundled training example](docs/reference.md#simulate-a-training-run) for three steps. Log out, reconnect, and resume from the checkpoint through step five. Show me evidence you didn’t start over.
+## “I successfully resumed training.”
 
-You can check its report from your own SSH session in the same directory. [In our test](reports/training-qa.md), the first three records survived and the resumed run appended two.
+Lovely. From which step?
+
+Give your agent this little test on a simulated machine with at least two GPUs.
+
+> Run the [bundled training example](docs/reference.md#simulate-a-training-run) on two GPUs for three steps. Log out, reconnect, and resume through step five. Show me that the first three log entries survived.
+
+In [our run](reports/training-qa.md), the agent kept the original three entries and appended two. Here’s what we saw from a fresh SSH session in the training directory.
 
 ```console
 $ wc -l metrics.jsonl
@@ -27,22 +35,18 @@ $ cat checkpoint.pt
 {"simulated":true,"step":5,"world":2,"batch":2}
 ```
 
-## What works today
+Yes, that’s the entire checkpoint. It fits in a tweet.
 
-- **Change the machine.** Pick 1, 2, 4, or 8 GPUs from [12 presets](docs/images/catalog.png), adjust CPU and memory, and choose Ubuntu or Debian. Compare how your agent plans a job on one L4 versus eight H100s.
-- **Work alongside your agent.** Save a script in [VS Code over SFTP](docs/setup.md#vs-code), ask the agent to run it through [MCP](docs/setup.md#mcp), then inspect the output in [SSH](docs/setup.md#ssh) or the built-in Vim-style editor.
-- **Pick up where you left off.** SQLite stores the virtual files, machine state, and named agent sessions. Close the chat, start a new one, and check the results directly.
+## So what’s real?
 
-## What’s simulated?
+The SSH and SFTP connections are real. Shellie handles common commands like `ls`, `cat`, and `nvidia-smi -L` directly. For more complex commands, a language model generates the output and proposes changes to the virtual machine. Shellie checks those changes before saving them. Guest commands never run in your host shell.
 
-The SSH and SFTP connections are real. Shellie answers common commands such as `ls`, `cat`, and `nvidia-smi -L` directly from the saved machine. For more complex commands, a language model proposes output and file changes that Shellie validates before saving. Guest commands never run in a host shell.
+**The GPUs, training runs, and hourly prices are simulated.** No weights get trained, the guest has no internet access, and model output can be wrong. Please keep secrets out of the guest and Shellie benchmarks out of your paper.
 
-**Use Shellie to test decisions and workflows.** It cannot train weights, benchmark hardware, or access the internet from the guest. Model output can be wrong. Keep files small and use synthetic data.
+## I’d like to order eight of nothing
 
-## Try it
+[Set it up yourself](docs/setup.md) or give an agent with access to this repo the following prompt.
 
-[Set up Shellie](docs/setup.md) yourself, or give an agent with access to this repository the following prompt.
-
-> Follow `docs/setup.md` to start Shellie on localhost. Create a simulated eight-H100 instance, connect through MCP, and write the GPU count to a file. Verify it from a fresh SSH login. Tell me how to open the panel and inspect the file.
+> Follow `docs/setup.md` to start Shellie on localhost. Create a simulated instance with eight H100s. Use MCP to write the GPU count to a file, then verify it from a fresh SSH login. Show me how to open the panel and inspect the file.
 
 [GPU catalog](docs/images/catalog.png) · [Connection panel](docs/images/connect.png) · [Editor test report](reports/sftp-qa.md)
