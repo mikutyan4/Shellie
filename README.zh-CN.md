@@ -18,6 +18,14 @@
 - **然后通知它，经费砍了。** 换一台只有一张 L4 的机器，把同一个任务交给智能体。看看它会先查一下配置，还是上来就开八个训练进程。
 - **最后突击检查。** 智能体通过 [MCP](docs/setup.zh-CN.md#mcp) 干活，你用 [SSH](docs/setup.zh-CN.md#ssh) 或 SFTP 查岗。就算聊天记录没了，SQLite 里还留着那个叫 `最终版_真的最终版_v3.py` 的文件。
 
+## Codex 到底练出了个啥？
+
+这段录屏里，Codex CLI 通过 MCP 调用 Shellie，用两张模拟 GPU 跑了 5 步训练，然后打开 `checkpoint.pt` 验货。
+
+![30 秒 Codex CLI 录屏，展示模拟训练每一步的损失值和 checkpoint.pt 的内容](docs/images/codex-shellie-highlights.gif)
+
+*检查点只有 **48 字节**。模型压缩的秘诀？把模型也省了。*
+
 ## “已成功恢复训练。”
 
 好，从第几步恢复的？

@@ -18,6 +18,14 @@
 - **Announce budget cuts.** Give your agent the same job on a single L4. See if it checks the hardware before launching eight workers.
 - **Ask for receipts.** Let your agent work through [MCP](docs/setup.md#mcp), then inspect its files over [SSH](docs/setup.md#ssh) or SFTP. SQLite remembers what happened to `final_final_v3.py`, even if the chat doesn’t.
 
+## What did Codex just train?
+
+Watch Codex CLI use Shellie over MCP to run five training steps on two simulated GPUs, then open `checkpoint.pt` to see what it saved.
+
+![30-second Codex CLI recording showing simulated training losses and the contents of checkpoint.pt](docs/images/codex-shellie-highlights.gif)
+
+*A **48-byte checkpoint**. Our secret to model compression? We left out the model.*
+
 ## “I successfully resumed training.”
 
 Lovely. From which step?
